@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-3 complete: project setup, data loaded and inspected, exploratory analysis.
+Steps 1-4 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled.
 
 ## Setup
 ```bash
@@ -45,3 +45,14 @@ Titanic passenger dataset (891 passengers, 12 columns) from the DataScienceDojo 
 - Children (0-12) survived at 58.0%, seniors (61+) at 22.7% (small group of 22)
 - Family size is non-linear: small families (2-4) did best, singles and large families did worse
 - Port of embarkation differences largely reflect class mix (Cherbourg was about half 1st class, Queenstown 93.5% 3rd class)
+
+## Missing data and train/test split (Step 4)
+Data is split first (80/20, stratified on `Survived`, `random_state=42`: 712 train / 179 test) so that fill-in values are learned from the training set only and nothing leaks from the test set.
+
+| Column | Missing | Treatment |
+|---|---|---|
+| Age | 19.9% | Filled with the training-set median for the passenger's Sex and Pclass |
+| Cabin | 77.1% | Replaced by a `HasCabin` flag (1 = cabin recorded), original column dropped |
+| Embarked | 0.2% (2 rows) | Filled with the most common port in the training set (S) |
+
+Cleaned data is saved to `data/processed/train_clean.csv` and `data/processed/test_clean.csv`.
