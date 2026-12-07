@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-4 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled.
+Steps 1-5 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded.
 
 ## Setup
 ```bash
@@ -56,3 +56,19 @@ Data is split first (80/20, stratified on `Survived`, `random_state=42`: 712 tra
 | Embarked | 0.2% (2 rows) | Filled with the most common port in the training set (S) |
 
 Cleaned data is saved to `data/processed/train_clean.csv` and `data/processed/test_clean.csv`.
+
+## Feature engineering and encoding (Step 5)
+Final feature set (10 numeric columns) saved as `X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv` in `data/processed/`.
+
+| Feature | How it was built |
+|---|---|
+| Age | Cleaned age from Step 4 |
+| Fare_log | `log(1 + Fare)`, which reduces skew from 4.65 to 0.31 |
+| IsFemale | 1 if Sex is female, else 0 |
+| HasCabin | 1 if a cabin was recorded, else 0 |
+| Pclass_2, Pclass_3 | One-hot encoding, 1st class is the reference |
+| Embarked_C, Embarked_Q | One-hot encoding, Southampton (S) is the reference |
+| FamilyGroup_Small, FamilyGroup_Large | Family size 2-4 and 5+, travelling alone is the reference |
+
+Survival by family group (train): alone 30.0%, small 59.2%, large 16.0%.
+Column order of the test set is aligned to the training set. Scaling is done inside the model pipeline in Step 6.
