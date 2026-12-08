@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-5 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded.
+Steps 1-6 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained.
 
 ## Setup
 ```bash
@@ -72,3 +72,11 @@ Final feature set (10 numeric columns) saved as `X_train.csv`, `X_test.csv`, `y_
 
 Survival by family group (train): alone 30.0%, small 59.2%, large 16.0%.
 Column order of the test set is aligned to the training set. Scaling is done inside the model pipeline in Step 6.
+
+## Baseline and first model (Step 6)
+- Baseline (always predict "died"): 61.5% test accuracy
+- Logistic regression: 81.6% train / 81.0% test accuracy
+- Pipeline: `StandardScaler` on Age and Fare_log, binary columns passed through unchanged, then `LogisticRegression(max_iter=1000)`
+- Trained pipeline saved to `models/titanic_logreg.joblib`
+
+Accuracy is only a first look. Precision, recall and the confusion matrix are covered in the next step.
