@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-6 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained.
+Steps 1-7 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained, model evaluated.
 
 ## Setup
 ```bash
@@ -80,3 +80,19 @@ Column order of the test set is aligned to the training set. Scaling is done ins
 - Trained pipeline saved to `models/titanic_logreg.joblib`
 
 Accuracy is only a first look. Precision, recall and the confusion matrix are covered in the next step.
+
+## Evaluation (Step 7)
+Results on the held-out test set (179 passengers, 69 survivors):
+
+![Confusion matrix](reports/figures/confusion_matrix.png)
+
+| Metric | Logistic regression | Baseline (always "died") |
+|---|---|---|
+| Accuracy | 0.810 | 0.615 |
+| Precision (survived) | 0.769 | 0.000 |
+| Recall (survived) | 0.725 | 0.000 |
+| F1 (survived) | 0.746 | 0.000 |
+
+- The model correctly identified 50 of 69 survivors and 95 of 110 non-survivors
+- It made 15 false alarms (predicted survived, actually died) and 19 misses (predicted died, actually survived)
+- The test set is small, so one passenger moves recall by about 1.4 points; these numbers are estimates, not exact truths
