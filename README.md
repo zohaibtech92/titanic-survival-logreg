@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-8 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained, model evaluated, coefficients interpreted.
+Steps 1-9 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained, model evaluated, coefficients interpreted, model validated.
 
 ## Setup
 ```bash
@@ -119,3 +119,20 @@ Odds ratios from the trained model, other features held constant (95% interval f
 - 2nd class, small family and port of embarkation show no clear effect once the other features are accounted for
 - Example: a male passenger of average age and fare in 1st class, alone, from Southampton, with no cabin record has a predicted survival probability of 23.4%; the same passenger as a woman, 77.8%
 - These are associations in one historical dataset, not causal effects
+
+## Validation, threshold and Title experiment (Step 9)
+![ROC curve and threshold trade-off](reports/figures/roc_and_threshold.png)
+
+5-fold stratified cross-validation on the training set (mean ± std across folds):
+
+| Metric | Score |
+|---|---|
+| Accuracy | 0.815 ± 0.019 |
+| Precision | 0.781 ± 0.053 |
+| Recall | 0.725 ± 0.050 |
+| F1 | 0.750 ± 0.022 |
+| ROC-AUC | 0.871 ± 0.023 |
+
+- Test-set ROC-AUC is 0.841, near the low end of the fold range (0.839 - 0.891); the test set is small (179 passengers)
+- Threshold: the cross-validated F1 is almost flat between 0.30 and 0.50. Using 0.43 (best on training data) instead of 0.50 moves the test result from precision 0.769 / recall 0.725 to precision 0.743 / recall 0.754 with no real change in F1 (0.748 vs 0.746), so the default 0.50 is kept
+- Title experiment (Mr / Mrs / Miss / Master / Rare from the Name column), compared in cross-validation on the training set only: accuracy 0.815 to 0.827 and ROC-AUC 0.871 to 0.879. This is a small gain, inside the fold-to-fold spread, and Title mostly repeats Sex, so the 10-feature model is kept for easier interpretation
