@@ -9,7 +9,7 @@ Predicting passenger survival on the Titanic with logistic regression, built ste
 - Interpreting logistic regression coefficients
 
 ## Status
-Steps 1-7 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained, model evaluated.
+Steps 1-8 complete: project setup, data loaded and inspected, exploratory analysis, missing data handled, features engineered and encoded, first model trained, model evaluated, coefficients interpreted.
 
 ## Setup
 ```bash
@@ -96,3 +96,26 @@ Results on the held-out test set (179 passengers, 69 survivors):
 - The model correctly identified 50 of 69 survivors and 95 of 110 non-survivors
 - It made 15 false alarms (predicted survived, actually died) and 19 misses (predicted died, actually survived)
 - The test set is small, so one passenger moves recall by about 1.4 points; these numbers are estimates, not exact truths
+
+## Interpretation (Step 8)
+![Odds ratios](reports/figures/odds_ratios.png)
+
+Odds ratios from the trained model, other features held constant (95% interval from 300 bootstrap resamples of the training set):
+
+| Feature | Odds ratio | 95% interval |
+|---|---|---|
+| Female (vs male) | 11.49 | 8.04 - 18.10 |
+| Has a cabin record | 2.74 | 1.55 - 4.91 |
+| Fare, per doubling | 1.31 | 1.06 - 1.63 |
+| Age, per +10 years | 0.69 | 0.60 - 0.83 |
+| 3rd class (vs 1st) | 0.39 | 0.18 - 0.77 |
+| Family of 5+ (vs alone) | 0.17 | 0.07 - 0.35 |
+| 2nd class (vs 1st) | 0.94 | 0.52 - 1.61 |
+| Family of 2-4 (vs alone) | 1.01 | 0.64 - 1.59 |
+| Embarked at Queenstown (vs Southampton) | 1.78 | 0.88 - 3.20 |
+| Embarked at Cherbourg (vs Southampton) | 1.32 | 0.81 - 2.21 |
+
+- Sex, age, 3rd class, large family, fare and cabin record show clear effects (interval does not include 1)
+- 2nd class, small family and port of embarkation show no clear effect once the other features are accounted for
+- Example: a male passenger of average age and fare in 1st class, alone, from Southampton, with no cabin record has a predicted survival probability of 23.4%; the same passenger as a woman, 77.8%
+- These are associations in one historical dataset, not causal effects
